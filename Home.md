@@ -26,3 +26,23 @@ ini的解析文件来自 [Enichan/Ini](https://github.com/Enichan/Ini)
 ![图1](https://raw.githubusercontent.com/nowind/staticfile/master/pngWiki1.png)
 
 委托原型为 int RunnerFunc(object a) 输入变量a是run函数的参数,返回值控制是否结束,负值则退出,0则使用原实例的等待时间,正数则使用这个等待时间,单位为毫秒.
+
+# MultiTask
+对标业务模型为多账号在同一时间并发请求,该类启动一个管理主TimeInterval,并为每个任务建一个TimeInterval,他们的开始时间都相同.主TimeInterval只具备管理作用,不会对执行你设置的各种委托,委托则交给各任务TimeInterval完成.
+
+# AsyRichEdit
+系统自带控件RichTextBox的代理类,方便在线程中操作日志输出到UI线程的RichTextBox内
+
+# VerCodeBox
+不仅仅是PictureBox 的代理类,主要实现验证码输出到PictureBox 或者 内存流
+
+例子: HARParser VerCodeBox 验证码识别 联合
+``` csharp
+	var hc=har.genEnv();
+	hc.StreamResponse=true;
+	hc.Get(someurl);
+	vcb.show(hc); //vcb is a VerCodeBox instance
+	MemoryStream ms1=vcb.getImgMem();
+	byte[] buffer= ms1.ToArray();
+        VerCode.GetImageFromBuffer(buffer,(int)ms1.Length,Result)
+```
