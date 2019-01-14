@@ -18,4 +18,4 @@ HARParser 依赖于 [EasyHttp](https://github.com/EasyHttp/EasyHttp/) 库进行�
 ini的解析文件来自 [Enichan/Ini](https://github.com/Enichan/Ini)
 # TimeInterval
 负责定时执行某个任务,整个流程如下：
-![图1]()
+![图1](https://raw.githubusercontent.com/nowind/staticfile/master/pngWiki1.png)
