@@ -1,6 +1,0 @@
-HARParser
----------
-负责解析har导出，只解析指定序列号的单个请求，基本用法:
-
-   var har=new HARParser(@"d:/1.har");
-   var cpDic=har.queryString
