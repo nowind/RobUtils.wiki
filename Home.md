@@ -18,4 +18,11 @@ HARParser 依赖于 [EasyHttp](https://github.com/EasyHttp/EasyHttp/) 库进行�
 ini的解析文件来自 [Enichan/Ini](https://github.com/Enichan/Ini)
 # TimeInterval
 负责定时执行某个任务,整个流程如下：
+* 判断是否是开始前,如果是,检查是否有开始前委托,有则运行,等待X时间
+* 开始后检查是否有主体运行前委托,有则运行,然后运行主体委托,结束后判断是否结束
+* 未结束则等待X时间
+
+以开始前运行情况为例,如下流程:
 ![图1](https://raw.githubusercontent.com/nowind/staticfile/master/pngWiki1.png)
+
+委托原型为 int RunnerFunc(object a) 输入变量a是run函数的参数,返回值控制是否结束,负值则退出,0则使用原实例的等待时间,正数则使用这个等待时间,单位为毫秒.
